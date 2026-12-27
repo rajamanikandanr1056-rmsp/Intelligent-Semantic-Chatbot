@@ -1,0 +1,110 @@
+{
+  "synonyms": {
+    "hi": "hello",
+    "hey": "hello",
+    "hours": "time",
+    "timings": "time",
+    "open": "opening",
+    "opens": "opening",
+    "close": "closing",
+    "closes": "closing",
+    "fees": "fee",
+    "cost": "fee",
+    "price": "fee",
+    "charges": "fee",
+    "register": "enroll",
+    "registration": "enroll",
+    "enrol": "enroll",
+    "enrolment": "enroll",
+    "admission": "enroll",
+    "courses": "course",
+    "classes": "course",
+    "subjects": "course",
+    "thanks": "thank",
+    "bye": "goodbye",
+    "location": "address",
+    "located": "address",
+    "whereabouts": "address",
+    "prices": "fee",
+    "costs": "fee"
+  },
+  "fallback": "I can help with enrollment, courses, fees, opening times, and the address. What would you like to know?",
+  "rules": [
+    {
+      "intent": "greeting",
+      "patterns": [
+        "hello",
+        "good morning",
+        "good afternoon"
+      ],
+      "reply": "Hello! How can I help you today?"
+    },
+    {
+      "intent": "enrollment",
+      "patterns": [
+        "enroll",
+        "how to enroll",
+        "enroll process"
+      ],
+      "reply": "To enroll, complete the enrollment form and submit it to the admissions desk.",
+      "detail": "Bring your identification and previous academic records. The admissions desk can confirm the requirements for your course."
+    },
+    {
+      "intent": "courses",
+      "patterns": [
+        "course",
+        "available course",
+        "course list"
+      ],
+      "reply": "Our sample catalog includes introductory computing, mathematics, and communication courses.",
+      "detail": "Ask the admissions desk for the current course catalog and schedules."
+    },
+    {
+      "intent": "fees",
+      "patterns": [
+        "fee",
+        "course fee",
+        "payment"
+      ],
+      "reply": "Fees vary by course. Contact the admissions desk for the current fee schedule.",
+      "detail": "Ask about payment dates and any available installment options when requesting the schedule."
+    },
+    {
+      "intent": "hours",
+      "patterns": [
+        "opening time",
+        "closing time",
+        "office time",
+        "when opening"
+      ],
+      "reply": "The sample office hours are Monday to Friday, 9 AM to 5 PM.",
+      "detail": "The office is closed on weekends and holidays in this example."
+    },
+    {
+      "intent": "address",
+      "patterns": [
+        "address",
+        "where are you",
+        "office address"
+      ],
+      "reply": "The sample admissions office is in the main administration building, room 101.",
+      "detail": "Visit the reception desk in the main building for directions."
+    },
+    {
+      "intent": "thanks",
+      "patterns": [
+        "thank",
+        "thank you"
+      ],
+      "reply": "You're welcome!"
+    },
+    {
+      "intent": "goodbye",
+      "patterns": [
+        "goodbye",
+        "see you"
+      ],
+      "reply": "Goodbye! Have a great day."
+    }
+  ]
+}

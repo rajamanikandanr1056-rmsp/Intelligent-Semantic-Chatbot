@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic Chatbot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f8;color:#17243b;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:16px}
+main{width:min(680px,100%);background:white;border-radius:20px;box-shadow:0 12px 40px #17243b20;overflow:hidden}
+header{background:#18305a;color:white;padding:24px}h1{font-size:24px;margin:0 0 5px}header p{margin:0;color:#d4e2ff}
+#log{height: min(55vh,440px);overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.bubble{padding:12px 16px;border-radius:14px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2fa;align-self:flex-start}
+.user{background:#2459a9;color:white;align-self:flex-end}small{display:block;opacity:.7;margin-top:5px}
+form{display:flex;gap:8px;padding:16px;border-top:1px solid #dde4ed}input{min-width:0;flex:1;padding:12px;border:1px solid #b9c5d6;border-radius:10px;font:inherit}
+button{background:#2459a9;color:white;border:0;border-radius:10px;padding:0 18px;font:inherit;cursor:pointer}
+</style>
+<main><header><h1>Campus Help Assistant</h1><p>Rule-based semantic chatbot</p></header>
+<section id="log" aria-live="polite"></section>
+<form id="form"><input id="message" placeholder="Ask about courses or fees…" maxlength="1000" required><button>Send</button></form></main>
+<script>
+const log=document.querySelector('#log'), form=document.querySelector('#form'), input=document.querySelector('#message');
+let context={};
+function add(text,who,intent){const b=document.createElement('div');b.className='bubble '+who;b.textContent=text;if(intent){const s=document.createElement('small');s.textContent='Intent: '+intent;b.append(s)}log.append(b);log.scrollTop=log.scrollHeight}
+add('Hello! Ask me about enrollment, courses, fees, office hours or address.','bot');
+form.addEventListener('submit',async e=>{e.preventDefault();const message=input.value.trim();if(!message)return;add(message,'user');input.value='';const button=form.querySelector('button');button.disabled=true;try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,context})});if(!r.ok)throw Error();const data=await r.json();context=data.context;add(data.reply,'bot',data.intent)}catch{add('Could not reach the chatbot. Please try again.','bot')}finally{button.disabled=false;input.focus()}});
+</script></html>
